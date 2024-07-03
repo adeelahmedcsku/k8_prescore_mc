@@ -1,0 +1,29 @@
+# test-scheduler.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-scheduler
+spec:
+  selector:
+    matchLabels:
+      app: test-scheduler
+  template:
+    metadata:
+      labels:
+        app: test-scheduler
+    spec:
+      schedulerName: default-scheduler
+      containers:
+        - image: nginx:1.23-alpine
+          imagePullPolicy: IfNotPresent
+          name: nginix
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+            ephemeral-storage: "2Gi"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+            ephemeral-storage: "4Gi"
+          ports:
+            - containerPort: 80

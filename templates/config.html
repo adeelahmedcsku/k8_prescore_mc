@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration</title>
+    <!-- Materialize CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+   <style>
+    .btn, .btn-large, .btn-small {
+
+background-color: rgb(17, 47, 74);
+    }
+    body {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+        main {
+            flex: 1 0 auto;
+        }
+        .tabs .indicator {
+            background-color: #007bff; /* Materialize primary color */
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 250px;
+            padding-top: 1rem;
+            background-color: rgb(17, 47, 74);
+            z-index: 999;
+            overflow-y: auto;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .logo img {
+            max-width: 100%;
+            height: auto;
+        }
+        nav{
+            background-color: rgb(17, 47, 74) !important
+        }
+        nav .brand-logo {
+   
+        padding-left: 5px;
+        }
+        .btn, .btn-large, .btn-small {
+
+    background-color: rgb(17, 47, 74);
+        }
+   </style>
+</head>
+<body>
+    <main>
+         <!-- Header with tabs -->
+         <nav>
+            <div class="nav-wrapper">
+                <a href="/home" class="brand-logo left"><img src="https://www.l3s.de/wp-content/uploads/2023/02/LS3-logo-WEB-weis.png" style="height: 60px;"></a>
+                <ul id="nav-mobile" class="right hide-on-med-and-down">
+                    <li class="tab"><a href="/config">Configuration</a></li>
+                    <li class="tab"><a href="/data">Response Data</a></li>
+                    <li class="tab"><a href="/login">Log Out</a></li>
+                </ul>
+            </div>
+        </nav>
+    
+    <div class="container">
+        <h2 class="center-align">Configuration</h2>
+        <form method="POST" action="/update-config" class="col s12">
+            <div class="row">
+                <div class="input-field col s12">
+                    <input type="text" id="api_endpoint" name="api_endpoint" class="validate" required>
+                    <label for="api_endpoint">API Endpoint</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col s6">
+                    <button class="waves-effect waves-light btn red" href="/home" onclick="goBack()" ><i class="fas fa-chevron-left"></i> Back</button>
+                </div>
+                <div class="col s6 right-align">
+                    <button class="waves-effect waves-light btn" onclick="updateConfig()"><i class="fas fa-edit"></i>
+
+                        Update Config</button>
+                </div>
+            </div>
+                 {{ if .message }}
+                <div class="row">
+                    <p class="green-text">{{ .message }}</p>
+                </div>
+                {{ end }}
+                {{ if .error }}
+                <div class="row">
+                    <p class="red-text">{{ .error }}</p>
+                </div>
+                {{ end }}
+            <!-- Success message on update -->
+            <div id="successMessage" class="card-panel green lighten-2" style="display: none;">
+                <span class="white-text">Configuration updated successfully!</span>
+            </div>
+            </div>
+        </form>
+    </div>
+</main>
+     <!-- Optional: Font Awesome icons -->
+     <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Materialize components
+            M.AutoInit();
+        });
+
+        function goBack() {
+            window.location.href ="/home";
+        }
+
+        function updateConfig() {
+            // Simulate successful update
+            setTimeout(function() {
+                document.getElementById("successMessage").style.display = "block";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

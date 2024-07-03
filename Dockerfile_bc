@@ -1,0 +1,24 @@
+FROM golang:1.22.2
+RUN apt-get update -y -q && apt-get upgrade -y -q 
+
+#RUN mkdir -p "custom-prescore-plugin"
+# Set destination for COPY
+
+# ADD ./ /custom-prescore-plugin
+# Download Go modules
+# COPY go.mod go.sum ./
+WORKDIR /custom-prescore-plugin
+COPY . .
+RUN  ./download-deps.sh v1.27.7
+RUN go mod download
+RUN go mod tidy
+# Build
+# RUN CGO_ENABLED=0 GOOS=linux go build -o /custom-prescore-plugin
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags '-X k8s.io/component-base/version.gitVersion=$(VERSION) -w' -o bin/custom-prescore-plugin cmd/scheduler/main.go
+RUN ls
+FROM scratch
+
+COPY --from=0 /custom-prescore-plugin/bin  bin/custom-prescore-plugin
+RUN chmod +x bin/custom-prescore-plugin
+# RUN  bin/custom-prescore-plugin /usr/local/bin
+CMD ["/bin/custom-prescore-plugin"]

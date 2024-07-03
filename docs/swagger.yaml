@@ -1,0 +1,107 @@
+definitions:
+  config.Config:
+    properties:
+      api_endpoint:
+        type: string
+    type: object
+  models.Node:
+    properties:
+      node_name:
+        type: string
+      node_rank:
+        type: string
+    type: object
+  models.Pod:
+    properties:
+      pod_name:
+        type: string
+      required_resources:
+        items:
+          $ref: '#/definitions/models.Resource'
+        type: array
+    type: object
+  models.RequestPayload:
+    properties:
+      nodes:
+        items:
+          $ref: '#/definitions/models.Node'
+        type: array
+      pod:
+        $ref: '#/definitions/models.Pod'
+    type: object
+  models.Resource:
+    properties:
+      resource_amount:
+        type: number
+      resource_name:
+        type: string
+      resource_unit:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /call-api:
+    post:
+      consumes:
+      - application/json
+      description: Calls the third-party API with the given payload and saves the
+        response to a file
+      parameters:
+      - description: Request Payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/models.RequestPayload'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: API called and response saved successfully
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Call third-party API
+  /update-config:
+    post:
+      consumes:
+      - application/json
+      description: Update the API endpoint configuration
+      parameters:
+      - description: API Endpoint Config
+        in: body
+        name: config
+        required: true
+        schema:
+          $ref: '#/definitions/config.Config'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Configuration updated successfully
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BasicAuth: []
+      summary: Update configuration
+swagger: "2.0"
